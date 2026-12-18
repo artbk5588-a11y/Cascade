@@ -1,0 +1,1 @@
+Build pipeline update marker. The workflow installs Android SDK packages directly and builds the debug APK.

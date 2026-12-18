@@ -1,7 +1,7 @@
-name: Android debug APK
+name: Webasto diagnostic APK
 on:
   push:
-    branches: [ main ]
+    branches: [ webasto-fix ]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,13 +27,12 @@ jobs:
           if [ ! -x "$SDKMANAGER" ]; then
             SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           fi
-          echo "Using sdkmanager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' 'ndk;27.2.12479018' 'cmake;3.22.1'
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: cascade-android-debug
+          name: webasto-thermo-c-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

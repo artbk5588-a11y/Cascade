@@ -163,8 +163,8 @@ public class MainActivity extends Activity {
     private String findFrame(String response, String service) {
         String h=cleanHex(response);
         int i=h.indexOf(service);
-        if(i<4 || h.length()<i+6) return null;
-        String frame=h.substring(i-4);
+        if(i<6 || h.length()<i+6) return null;
+        String frame=h.substring(i-6);
         if(frame.length()<12 || frame.length()%2!=0) return null;
         return frame;
     }
